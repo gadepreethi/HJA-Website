@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heavenly Joy Accountants | Expert Bookkeeping & Accounting</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Horizontal Scroll Animation */
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Added Reverse Scroll Animation */
+        @keyframes scroll-reverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .animate-scroll {
+            animation: scroll 40s linear infinite; /* Slower for smoothness */
+            width: max-content;
+        }
+        
+        .animate-scroll-reverse {
+            animation: scroll-reverse 45s linear infinite; /* Slightly different speed for organic feel */
+            width: max-content;
+        }
+
+        .animate-scroll:hover, .animate-scroll-reverse:hover {
+            animation-play-state: paused;
+        }
+
+        /* NEW: Discrete Slideshow Animation */
+        @keyframes slide-discrete {
+            0%, 20% { transform: translateX(0); }
+            25%, 45% { transform: translateX(-25%); }
+            50%, 70% { transform: translateX(-50%); }
+            75%, 95% { transform: translateX(-75%); }
+            100% { transform: translateX(0); }
+        }
+
+        .animate-slideshow {
+            display: flex;
+            width: 400%; /* 4 images = 400% width */
+            animation: slide-discrete 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .slideshow-item {
+            width: 25%;
+            height: 100%;
+            flex-shrink: 0;
+        }
+
+        /* Rotating Animation for Dashboard */
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+
+        /* Mask Gradient for Carousel */
+        .mask-gradient {
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        /* Calendar Styles */
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .calendar-day:hover:not(.disabled) {
+            background-color: #eff6ff;
+            color: #2563eb;
+        }
+        .calendar-day.selected {
+            background-color: #2563eb;
+            color: white;
+        }
+        .calendar-day.disabled {
+            color: #cbd5e1;
+            cursor: not-allowed;
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Typewriter Animation Styles */
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: #2563eb;
+            animation: blink 1s step-end infinite;
+            margin-left: 4px;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Scrollbar Hide for Chat */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased bg-white flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 bg-white/95 backdrop-blur-md transition-all border-b border-gray-100 shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center h-20">
+                <!-- Logo -->
+                <a href="javascript:void(0)" onclick="showPage('home-view')" class="flex-shrink-0 flex items-center gap-3 group">
+                    <!-- Logo Image (Increased size from w-12 h-12 to w-16 h-16) -->
+                    <img src="HJA_only_logo_png-removebg-preview.png" alt="Heavenly Joy Accountants Logo" class="w-16 h-16 object-contain rounded-lg">
+                    
+                    <div class="flex flex-col">
+                        <h1 class="font-serif text-xl md:text-2xl font-bold text-[#0e2a47] leading-none tracking-tight group-hover:text-blue-800 transition-colors">Heavenly Joy</h1>
+                        <span class="text-[0.6rem] font-bold text-[#3b82f6] uppercase tracking-[0.2em] leading-none mt-1">Accountants</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 ml-10">
+                    <a href="javascript:void(0)" onclick="navigateToSection('services')" class="text-slate-600 hover:text-blue-600 font-medium transition text-sm lg:text-base">Services</a>
+                    <a href="javascript:void(0)" onclick="navigateToSection('software')" class="text-slate-600 hover:text-blue-600 font-medium transition text-sm lg:text-base">Software</a>
+                    <a href="javascript:void(0)" onclick="navigateToSection('testimonials')" class="text-slate-600 hover:text-blue-600 font-medium transition text-sm lg:text-base">Testimonials</a>
+                    <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="text-slate-600 hover:text-blue-600 font-medium transition text-sm lg:text-base">Contact</a>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="hidden md:flex items-center space-x-4 lg:space-x-6 ml-auto pl-6 border-l border-gray-200 h-10">
+                    <a href="javascript:void(0)" onclick="showPage('meet-hja-view')" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-full text-sm font-semibold transition shadow-lg shadow-blue-600/20 flex items-center gap-2">
+                        <i class="ph-fill ph-users"></i> <span class="hidden lg:inline">Meet HJA</span>
+                    </a>
+                    <a href="javascript:void(0)" onclick="showPage('schedule-view')" class="text-orange-600 bg-orange-50 hover:bg-orange-100 px-3 py-1.5 rounded-full text-xs lg:text-sm font-medium transition border border-orange-100">Free Consultation</a>
+                    <span class="h-4 w-px bg-gray-300 hidden xl:block"></span>
+                    <span class="text-slate-600 font-medium hidden xl:block text-sm">+1 (434) 333-6123</span>
+                    <a href="javascript:void(0)" onclick="openAuthModal('login')" class="text-slate-600 hover:text-blue-600 font-medium transition text-sm">Login</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center ml-auto">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="text-slate-600 hover:text-blue-600 focus:outline-none p-2 rounded-lg hover:bg-slate-50">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full h-[calc(100vh-80px)] overflow-y-auto pb-20 z-40">
+            <div class="px-4 pt-2 pb-6 space-y-1 shadow-xl">
+                <a href="javascript:void(0)" onclick="showPage('meet-hja-view')" class="block px-3 py-3 text-base font-bold text-blue-700 bg-blue-50 rounded-md border border-blue-100">
+                    <i class="ph-fill ph-users mr-2"></i> Meet HJA
+                </a>
+                <a href="javascript:void(0)" onclick="navigateToSection('services')" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-md">Services</a>
+                <a href="javascript:void(0)" onclick="navigateToSection('software')" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-md">Software</a>
+                <a href="javascript:void(0)" onclick="navigateToSection('testimonials')" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-md">Testimonials</a>
+                <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-md">Contact Us</a>
+                <a href="javascript:void(0)" onclick="openAuthModal('login')" class="block px-3 py-3 text-base font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-md">Login</a>
+                <a href="javascript:void(0)" onclick="showPage('schedule-view')" class="block px-3 py-2 text-sm font-medium text-orange-600 bg-orange-50 hover:bg-orange-100 rounded-md">Free Consultation</a>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <a href="tel:+14343336123" class="block w-full text-center bg-blue-600 text-white px-5 py-3 rounded-lg font-semibold shadow-lg shadow-blue-200">Call +1 (434) 333-6123</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- VIEWS CONTAINER -->
+    <main id="main-content" class="flex-grow">
+        
+        <!-- HOME VIEW -->
+        <div id="home-view" class="block fade-in">
+            
+            <!-- Hero Section -->
+            <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden hero-gradient">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                        <!-- Left Content -->
+                        <div class="text-center lg:text-left z-10">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-6 shadow-sm border border-blue-200/50">
+                                <span class="relative flex h-2 w-2">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                                </span>
+                                Over 12 Years of Experience
+                            </div>
+                            <h1 class="text-4xl lg:text-6xl font-bold text-slate-900 leading-tight mb-6 tracking-tight">
+                                The Best Bookkeeping Solution for
+                                <!-- Dynamic Text on its own line -->
+                                <span class="block text-blue-600 my-2 min-h-[1.2em]">
+                                    <span id="typewriter-text"></span><span class="cursor">&nbsp;</span>
+                                </span>
+                                <!-- "Businesses." fixed on the next line -->
+                                <span class="block">Businesses.</span>
+                            </h1>
+                            <p class="text-lg text-slate-600 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                                Heavenly Joy Accountants takes care of the books so you can focus on your business. Get expert small business bookkeeping, tax consultation, and payroll services at flat-rate pricing.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                                <a href="javascript:void(0)" onclick="showPage('schedule-view')" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition shadow-xl shadow-blue-600/20 flex items-center justify-center gap-2 hover:-translate-y-1">
+                                    Get a Quote <i class="ph ph-arrow-right"></i>
+                                </a>
+                                <a href="tel:+14343336123" class="bg-white hover:bg-gray-50 text-slate-700 border border-gray-200 px-8 py-4 rounded-full font-semibold text-lg transition flex items-center justify-center gap-2 hover:-translate-y-1 shadow-sm">
+                                    <i class="ph ph-phone"></i> (434) 333-6123
+                                </a>
+                            </div>
+                            
+                            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 text-sm text-slate-500">
+                                <div class="flex items-center gap-1 bg-white/50 px-3 py-1 rounded-full border border-blue-50 backdrop-blur-sm">
+                                    <i class="ph-fill ph-star text-yellow-400 text-lg"></i>
+                                    <span class="font-semibold text-slate-700">5.0/5</span> Rating
+                                </div>
+                                <span class="h-4 w-px bg-gray-300 hidden sm:block"></span>
+                                <div>Trusted by businesses in US & India</div>
+                            </div>
+                        </div>
+
+                        <!-- Right Visual -->
+                        <div class="relative lg:h-[600px] flex items-center justify-center">
+                            <!-- Abstract shapes for background -->
+                            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+                            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+                            
+                            <!-- ROTATING ARROWS INTERFACE (Background) -->
+                            <div class="absolute flex items-center justify-center w-[600px] h-[600px] z-0 opacity-60 scale-75 sm:scale-90 lg:scale-100">
+                                <!-- Rotating Ring -->
+                                <div class="absolute inset-0 w-full h-full animate-spin-slow pointer-events-none">
+                                    <svg viewBox="0 0 100 100" class="w-full h-full opacity-30">
+                                        <path d="M 50 10 A 40 40 0 0 1 90 50" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrowhead)"/>
+                                        <path d="M 90 50 A 40 40 0 0 1 50 90" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrowhead)"/>
+                                        <path d="M 50 90 A 40 40 0 0 1 10 50" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrowhead)"/>
+                                        <path d="M 10 50 A 40 40 0 0 1 50 10" fill="none" stroke="#cbd5e1" stroke-width="1" marker-end="url(#arrowhead)"/>
+                                        <defs>
+                                            <marker id="arrowhead" markerWidth="3" markerHeight="3" refX="0" refY="1.5" orient="auto">
+                                                <polygon points="0 0, 3 1.5, 0 3" fill="#2563eb"/>
+                                            </marker>
+                                        </defs>
+                                    </svg>
+                                </div>
+
+                                <!-- Dashed Orbit Path -->
+                                <div class="absolute inset-12 border border-dashed border-blue-200 rounded-full"></div>
+
+                                <!-- Orbiting Badges -->
+                                <!-- Top: Bookkeeping & Accounting -->
+                                <div class="absolute -top-4 bg-white p-3 rounded-xl shadow-lg border border-blue-50 flex items-center gap-2 animate-bounce-slow z-20">
+                                    <i class="ph-fill ph-calculator text-blue-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-slate-600 whitespace-nowrap">Bookkeeping & Accounting</span>
+                                </div>
+                                <!-- Right: Payroll Processing -->
+                                <div class="absolute top-1/2 -right-12 bg-white p-3 rounded-xl shadow-lg border border-blue-50 flex items-center gap-2 z-20">
+                                    <i class="ph-fill ph-users text-purple-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-slate-600 whitespace-nowrap">Payroll Processing</span>
+                                </div>
+                                <!-- Bottom: Incorporations -->
+                                <div class="absolute -bottom-4 bg-white p-3 rounded-xl shadow-lg border border-blue-50 flex items-center gap-2 z-20">
+                                    <i class="ph-fill ph-buildings text-green-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-slate-600 whitespace-nowrap">Incorporations</span>
+                                </div>
+                                <!-- Left: CFO Advisory -->
+                                <div class="absolute top-1/2 -left-12 bg-white p-3 rounded-xl shadow-lg border border-blue-50 flex items-center gap-2 z-20">
+                                    <i class="ph-fill ph-chart-line-up text-orange-600 text-xl"></i>
+                                    <span class="text-xs font-bold text-slate-600 whitespace-nowrap">CFO Advisory</span>
+                                </div>
+                            </div>
+
+                            <!-- Center Hub with Logo -->
+                            <div class="relative z-10 p-10 flex items-center justify-center w-48 h-48">
+                                <!-- Logo Image -->
+                                <img src="HJA_only_logo_png-removebg-preview.png" alt="HJA Logo" class="w-full h-full object-contain rounded-full">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Grid -->
+            <section class="py-20 bg-white" id="services">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-blue-600 font-semibold tracking-wider uppercase text-sm">Our Expertise</span>
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4 mt-2">Everything your business needs to grow</h2>
+                        <p class="text-lg text-slate-600">Heavenly Joy Accountants offers services across industries to optimize, support, and run your entire back-office finance and accounting functions.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Service 1 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-transparent hover:border-blue-100 group">
+                            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300">
+                                <img src="Bookkeeping.png" alt="Bookkeeping" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Bookkeeping Services</h3>
+                            <p class="text-slate-600 mb-4 text-sm font-medium">Accurate and reliable bookkeeping to keep your business financially healthy.</p>
+                            <ul class="text-slate-600 mb-6 text-sm space-y-1 list-disc pl-4">
+                                <li>Daily, weekly & monthly bookkeeping.</li>
+                                <li>Accounts Payable & Receivable management.</li>
+                                <li>Bank, credit card & vendor reconciliations.</li>
+                                <li>Catch-up & clean-up bookkeeping.</li>
+                                <li>Monthly financial statements (P&L, Balance Sheet, Cash Flow).</li>
+                                <li>Customized management reports.</li>
+                            </ul>
+                            <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="text-blue-600 font-semibold hover:text-blue-700 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Learn more <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-transparent hover:border-blue-100 group">
+                            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300">
+                                <img src="Payroll.png" alt="Payroll" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Payroll Services</h3>
+                            <p class="text-slate-600 mb-4 text-sm font-medium">Fast, simple, and compliant payroll services.</p>
+                            <ul class="text-slate-600 mb-6 text-sm space-y-1 list-disc pl-4">
+                                <li>Bi-weekly / monthly payroll runs.</li>
+                                <li>Employee onboarding.</li>
+                                <li>Quarterly payroll tax filings.</li>
+                                <li>W-2 & 1099 year-end processing.</li>
+                                <li>Payroll setup on Gusto, ADP, Paychex, QuickBooks, SurePayroll.</li>
+                            </ul>
+                            <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="text-purple-600 font-semibold hover:text-purple-700 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Learn more <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-transparent hover:border-blue-100 group">
+                            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300">
+                                <img src="Tax.png" alt="Tax" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Tax Preparation & Filing</h3>
+                            <p class="text-slate-600 mb-4 text-sm font-medium">End-to-end tax services for individuals and businesses.</p>
+                            <ul class="text-slate-600 mb-6 text-sm space-y-1 list-disc pl-4">
+                                <li>Federal & State tax returns.</li>
+                                <li>LLC, S-Corp, C-Corp & Partnership filings.</li>
+                                <li>1099 filing and compliance.</li>
+                                <li>IRS notices & response support.</li>
+                                <li>Tax planning & year-round advisory.</li>
+                            </ul>
+                            <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="text-green-600 font-semibold hover:text-green-700 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Learn more <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="bg-slate-50 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-transparent hover:border-blue-100 group">
+                            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300">
+                                <img src="CFO.png" alt="CFO" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Virtual CFO Services</h3>
+                            <p class="text-slate-600 mb-4 text-sm font-medium">Strategic financial insights to help your company grow.</p>
+                            <ul class="text-slate-600 mb-6 text-sm space-y-1 list-disc pl-4">
+                                <li>Budgeting & forecasting.</li>
+                                <li>Cash-flow planning.</li>
+                                <li>Business performance dashboards.</li>
+                                <li>Financial strategy & advisory.</li>
+                                <li>5-year projections for investors & loans.</li>
+                            </ul>
+                            <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="text-indigo-600 font-semibold hover:text-indigo-700 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Learn more <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <!-- Service 5 (NEW) -->
+                        <div class="bg-slate-50 rounded-2xl p-8 hover:shadow-xl transition duration-300 border border-transparent hover:border-blue-100 group md:col-span-2 lg:col-span-1">
+                            <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform duration-300">
+                                <img src="Business Setup.png" alt="Business Setup" class="w-10 h-10">
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-3">Business Setup & Compliance</h3>
+                            <p class="text-slate-600 mb-4 text-sm font-medium">Start, manage, and grow your business confidently.</p>
+                            <ul class="text-slate-600 mb-6 text-sm space-y-1 list-disc pl-4">
+                                <li>LLC formation & EIN support.</li>
+                                <li>State registration & payroll tax setup.</li>
+                                <li>Sales tax registration & filing.</li>
+                                <li>Compliance monitoring and renewals.</li>
+                            </ul>
+                            <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="text-orange-600 font-semibold hover:text-orange-700 inline-flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Learn more <i class="ph ph-arrow-right"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trust/Software Section -->
+            <section class="py-12 border-b border-gray-100 bg-white overflow-hidden" id="software">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+                    <p class="text-center text-sm font-semibold text-slate-400 uppercase tracking-wider">We work with the best applications</p>
+                </div>
+                
+                <!-- Horizontal Scroll Container -->
+                <div class="relative w-full overflow-hidden mask-gradient">
+                    <!-- Gradient Masks for smooth fade edges -->
+                    <div class="absolute top-0 left-0 h-full w-20 bg-gradient-to-r from-white to-transparent z-10"></div>
+                    <div class="absolute top-0 right-0 h-full w-20 bg-gradient-to-l from-white to-transparent z-10"></div>
+
+                    <!-- Scrolling Content Track -->
+                    <div class="flex animate-scroll items-center gap-16 pl-4">
+                        
+                        <!-- Item Set 1 -->
+                        <!-- QuickBooks -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="IntuitQB.png" alt="QuickBooks" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Xero -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="XERO.png" alt="Xero" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Gusto -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Gusto.png" alt="Gusto" class="h-12 w-auto object-contain">
+                        </div>
+                        <!-- ADP -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="ADP.png" alt="ADP" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Paychex -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Paychex.png" alt="Paychex" class="h-12 w-auto object-contain">
+                        </div>
+                        <!-- Sage -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="SAGE.png" alt="Sage" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- SurePayroll -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Sure Payroll.png" alt="SurePayroll" class="h-16 w-auto object-contain">
+                        </div>
+                        <!-- Bill.com -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Bill.png" alt="Bill.com" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- FreshBooks -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="FreshBooks PNG.png" alt="FreshBooks" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- SAP -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="SAP.png" alt="SAP" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- ProfitBooks -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Profitbooks.png" alt="ProfitBooks" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Paylocity -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Paylocity.png" alt="Paylocity" class="h-14 w-auto object-contain">
+                        </div>
+
+                        <!-- Item Set 2 (Duplicate for seamless loop) -->
+                        <!-- QuickBooks -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="IntuitQB.png" alt="QuickBooks" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Xero -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="XERO.png" alt="Xero" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Gusto -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Gusto.png" alt="Gusto" class="h-12 w-auto object-contain">
+                        </div>
+                        <!-- ADP -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="ADP.png" alt="ADP" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Paychex -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Paychex.png" alt="Paychex" class="h-12 w-auto object-contain">
+                        </div>
+                        <!-- Sage -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="SAGE.png" alt="Sage" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- SurePayroll -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Sure Payroll.png" alt="SurePayroll" class="h-16 w-auto object-contain">
+                        </div>
+                        <!-- Bill.com -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Bill.png" alt="Bill.com" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- FreshBooks -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="FreshBooks PNG.png" alt="FreshBooks" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- SAP -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="SAP.png" alt="SAP" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- ProfitBooks -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Profitbooks.png" alt="ProfitBooks" class="h-14 w-auto object-contain">
+                        </div>
+                        <!-- Paylocity -->
+                        <div class="flex flex-shrink-0 items-center justify-center transition duration-300 hover:scale-110">
+                            <img src="Paylocity.png" alt="Paylocity" class="h-14 w-auto object-contain">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feature Split Section -->
+            <section class="py-20 bg-slate-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div class="order-2 lg:order-1">
+                            <!-- New Slideshow Carousel (One after one) -->
+                            <div class="relative rounded-2xl overflow-hidden shadow-2xl bg-white border border-gray-100 h-96 group">
+                                 <div class="animate-slideshow h-full">
+                                    <!-- Slide 1 -->
+                                    <div class="slideshow-item relative">
+                                        <img src="schedule a consultant 1.avif" class="w-full h-full object-cover" alt="Financial Meeting">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                            <p class="text-white font-bold text-lg">Expert Consultation</p>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 2 -->
+                                    <div class="slideshow-item relative">
+                                        <img src="man-on-laptop.webp" class="w-full h-full object-cover" alt="Data Analysis">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                            <p class="text-white font-bold text-lg">Data-Driven Insights</p>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 3 -->
+                                    <div class="slideshow-item relative">
+                                        <img src="schedule a consultant 2.avif" class="w-full h-full object-cover" alt="Team Collaboration">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                            <p class="text-white font-bold text-lg">Seamless Collaboration</p>
+                                        </div>
+                                    </div>
+                                    <!-- Slide 4 -->
+                                    <div class="slideshow-item relative">
+                                        <img src="schedule a consultant.avif" class="w-full h-full object-cover" alt="Strategic Planning">
+                                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6">
+                                            <p class="text-white font-bold text-lg">Strategic Planning</p>
+                                        </div>
+                                    </div>
+                                 </div>
+                            </div>
+                        </div>
+                        <div class="order-1 lg:order-2">
+                            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Explore Our Personalized Outsourced Accounting Solutions</h2>
+                            <p class="text-lg text-slate-600 mb-6">
+                                We don't just track numbers; we help you understand them. Heavenly Joy Accountants works as an extension of your team.
+                            </p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 bg-blue-100 rounded-full p-1"><i class="ph-bold ph-check text-blue-600 text-sm"></i></div>
+                                    <span class="text-slate-700 font-medium">Customized reporting and insights</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 bg-blue-100 rounded-full p-1"><i class="ph-bold ph-check text-blue-600 text-sm"></i></div>
+                                    <span class="text-slate-700 font-medium">Seamless implementation of QuickBooks and Zoho Books</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <div class="mt-1 bg-blue-100 rounded-full p-1"><i class="ph-bold ph-check text-blue-600 text-sm"></i></div>
+                                    <span class="text-slate-700 font-medium">US & Indian company support capability</span>
+                                </li>
+                            </ul>
+                            <div class="mt-8">
+                                <a href="javascript:void(0)" onclick="showPage('schedule-view')" class="bg-slate-900 hover:bg-slate-800 text-white px-6 py-3 rounded-full font-semibold transition inline-flex items-center gap-2">
+                                    Schedule a Consultation <i class="ph-bold ph-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-20 bg-white" id="testimonials">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">What our clients say</h2>
+                        <div class="flex justify-center items-center gap-2 text-yellow-400 text-xl mb-2">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="text-slate-600">Real results from businesses like yours.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Review 1 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col">
+                            <div class="flex gap-1 text-yellow-400 mb-4 text-sm">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 leading-relaxed flex-grow">"Very Very Reliable. Excellent Accounting services. Excellent Communication... One thing you will get is the attention they give to you to understand your needs."</p>
+                            <div class="mt-auto border-t border-gray-100 pt-4">
+                                <p class="font-bold text-slate-900 text-sm">Tech Evolve Solutions</p>
+                                <p class="text-xs text-slate-500">Client</p>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col">
+                            <div class="flex gap-1 text-yellow-400 mb-4 text-sm">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 leading-relaxed flex-grow">"Highly professional... they seamlessly implemented QuickBooks and Zoho Books for both our US and Indian companies. Durga Prasad's response is par excellence."</p>
+                            <div class="mt-auto border-t border-gray-100 pt-4">
+                                <p class="font-bold text-slate-900 text-sm">Bright Intelli LLC</p>
+                                <p class="text-xs text-slate-500">Client</p>
+                            </div>
+                        </div>
+
+                         <!-- Review 3 -->
+                         <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col">
+                            <div class="flex gap-1 text-yellow-400 mb-4 text-sm">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 leading-relaxed flex-grow">"Amazing services. Extremely prompt. Durga helped us set up the business right from the start including setting up payroll services. Would recommend to anyone."</p>
+                            <div class="mt-auto border-t border-gray-100 pt-4">
+                                <p class="font-bold text-slate-900 text-sm">Kasturi Medical Group</p>
+                                <p class="text-xs text-slate-500">Client</p>
+                            </div>
+                        </div>
+
+                         <!-- Review 4 -->
+                         <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col">
+                            <div class="flex gap-1 text-yellow-400 mb-4 text-sm">
+                                <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                            </div>
+                            <p class="text-slate-600 text-sm mb-6 leading-relaxed flex-grow">"Services have been nothing short of excellent – efficient, accurate, and completely hassle-free. Being hands-off has allowed us to channel our energy where it truly matters."</p>
+                            <div class="mt-auto border-t border-gray-100 pt-4">
+                                <p class="font-bold text-slate-900 text-sm">Kids R Kids of Blakeney</p>
+                                <p class="text-xs text-slate-500">School</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- MEET HJA VIEW (Initially Hidden) -->
+        <div id="meet-hja-view" class="hidden fade-in">
+            <!-- Header -->
+            <div class="pt-32 pb-16 bg-slate-900 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-blue-900/20"></div>
+                <div class="max-w-7xl mx-auto px-4 relative z-10">
+                    <h1 class="text-4xl font-bold text-white mb-4">Meet the Team</h1>
+                    <p class="text-blue-200 text-lg max-w-2xl mx-auto">The experts dedicated to your financial success. We are more than just accountants; we are your strategic partners.</p>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <section class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-3 gap-10">
+                        
+                        <!-- Member 1: Durga Prasad -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:border-blue-500 transition-colors group">
+                            <div class="h-96 overflow-hidden relative bg-slate-200">
+                                <!-- Placeholder Image -->
+                                <img src="durga prasad.png" 
+                                     alt="Durga Prasad" 
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-8 relative">
+                                <div class="absolute -top-8 right-8 bg-blue-600 text-white p-3 rounded-full shadow-lg z-20">
+                                    <i class="ph-fill ph-briefcase text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">Durga Prasad</h3>
+                                <p class="text-blue-600 font-medium mb-4 uppercase tracking-wider text-xs">Founder & Managing Partner</p>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    Started Heavenly Joy Accountants by God's immense grace. A Certified Accountant and Enrolled Agent with over 8 years of experience in USA Accounting and Taxation.
+                                </p>
+                                <div class="text-xs text-slate-500 border-t border-gray-100 pt-4">
+                                    <strong>Expertise:</strong> Budget Forecasting, Finance Controller, USA Payroll, US GAAP, USA Taxation, UAE Accounting, Chart of Accounts Design, Cleanups, Financial Reporting, Cash Flow, 1099's.
+                                    <br><br>
+                                    <strong>Tools:</strong> QuickBooks, XERO, ZOHO, SAGE, Bill.com, Expensify, Gusto, ADP, Paychex, Power BI.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Member 2: Lilly -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:border-blue-500 transition-colors group">
+                            <div class="h-96 overflow-hidden relative bg-slate-200">
+                                <img src="lilly.png" 
+                                     alt="Lilly" 
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-8 relative">
+                                <div class="absolute -top-8 right-8 bg-purple-600 text-white p-3 rounded-full shadow-lg z-20">
+                                    <i class="ph-fill ph-plant text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">Lilly</h3>
+                                <p class="text-blue-600 font-medium mb-4 uppercase tracking-wider text-xs">Co-Founder</p>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    Heading the team alongside Durga with a commitment to delivering only the best. Equipped with extensive accounting experience to take on any challenge.
+                                </p>
+                                <div class="text-xs text-slate-500 border-t border-gray-100 pt-4">
+                                    <strong>Interests:</strong> When not working, I enjoy spending time with my family and indulging in my passion for gardening and singing.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Member 3: Sumantha Gurram -->
+                        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 hover:border-blue-500 transition-colors group">
+                            <div class="h-96 overflow-hidden relative bg-slate-200">
+                                <img src="sumantha.png" 
+                                     alt="Sumantha Gurram" 
+                                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-8 relative">
+                                <div class="absolute -top-8 right-8 bg-green-600 text-white p-3 rounded-full shadow-lg z-20">
+                                    <i class="ph-fill ph-calculator text-2xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900">Sumantha Gurram</h3>
+                                <p class="text-blue-600 font-medium mb-4 uppercase tracking-wider text-xs">Accounts Manager</p>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                                    Experienced Accounts Manager dedicated to helping you manage your finances with ease. I understand the importance of a clear picture of financial health for both business and personal life.
+                                </p>
+                                <div class="text-xs text-slate-500 border-t border-gray-100 pt-4">
+                                    <strong>Expertise:</strong> Bookkeeping, Tax Preparation, General Accounting Services, Financial Health Management.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Values Section -->
+            <section class="py-20 bg-slate-50">
+                <div class="max-w-4xl mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-bold text-slate-900 mb-8">Our Commitment</h2>
+                    <div class="relative">
+                        <i class="ph-fill ph-quotes text-6xl text-blue-100 absolute -top-8 -left-8"></i>
+                        <p class="text-xl text-slate-600 leading-relaxed mb-10 italic relative z-10">
+                            "One thing you will get from Heavenly Joy Accountants that you won't get from other accounting services is the attention we give to you to understand your needs."
+                        </p>
+                    </div>
+                    <a href="javascript:void(0)" onclick="navigateToSection('contact')" class="inline-flex items-center gap-2 text-blue-600 font-bold hover:text-blue-700 hover:gap-3 transition-all">
+                        Work with us <i class="ph-bold ph-arrow-right"></i>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <!-- SCHEDULE VIEW -->
+        <div id="schedule-view" class="hidden fade-in">
+            <!-- Header -->
+            <div class="pt-32 pb-12 bg-slate-900 text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">Schedule Your Free Consultation</h1>
+                    <p class="text-blue-200 text-base md:text-lg max-w-2xl mx-auto">Select a time that works best for you. We'll confirm your appointment via email.</p>
+                </div>
+            </div>
+
+            <!-- Booking Interface -->
+            <section class="py-16 bg-white min-h-[600px]">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden flex flex-col lg:flex-row">
+                        
+                        <!-- Sidebar: Service Info -->
+                        <div class="lg:w-1/3 bg-slate-50 p-8 border-b lg:border-b-0 lg:border-r border-gray-200">
+                            <div class="mb-8">
+                                <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-xl flex items-center justify-center text-2xl mb-4">
+                                    <i class="ph-fill ph-video-camera"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-slate-900">Initial Consultation</h3>
+                                <p class="text-slate-500 mt-2 text-sm">30 Minutes • Video Call</p>
+                            </div>
+                            <div class="space-y-4 text-sm text-slate-600">
+                                <p>During this call, we will:</p>
+                                <ul class="space-y-2">
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-green-500 mt-0.5"></i> Review your current accounting setup</li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-green-500 mt-0.5"></i> Discuss your business goals</li>
+                                    <li class="flex items-start gap-2"><i class="ph-bold ph-check text-green-500 mt-0.5"></i> Propose a tailored solution</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Main: Calendar & Time -->
+                        <div class="lg:w-2/3 p-8">
+                            <div id="booking-step-1">
+                                <h4 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs flex items-center justify-center">1</span>
+                                    Select a Date & Time
+                                </h4>
+                                
+                                <div class="flex flex-col md:flex-row gap-8">
+                                    <!-- Custom Calendar UI -->
+                                    <div class="md:w-1/2">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <button onclick="changeMonth(-1)" class="p-2 hover:bg-gray-100 rounded-full transition"><i class="ph-bold ph-caret-left"></i></button>
+                                            <span id="current-month-year" class="font-bold text-slate-800"></span>
+                                            <button onclick="changeMonth(1)" class="p-2 hover:bg-gray-100 rounded-full transition"><i class="ph-bold ph-caret-right"></i></button>
+                                        </div>
+                                        <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400 mb-2">
+                                            <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                                        </div>
+                                        <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-sm">
+                                            <!-- Days rendered by JS -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Time Slots -->
+                                    <div class="md:w-1/2">
+                                        <p class="text-sm font-medium text-slate-700 mb-3" id="selected-date-display">Select a date to see times</p>
+                                        <div id="time-slots" class="grid grid-cols-2 gap-3 max-h-64 overflow-y-auto pr-2">
+                                            <!-- Time slots rendered by JS -->
+                                            <div class="text-sm text-slate-400 italic col-span-2 text-center py-4">No slots available</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Confirmation Form (Hidden initially) -->
+                            <div id="booking-step-2" class="hidden fade-in">
+                                <button onclick="backToCalendar()" class="text-sm text-slate-500 hover:text-slate-800 mb-6 flex items-center gap-1 group">
+                                    <i class="ph-bold ph-arrow-left group-hover:-translate-x-1 transition"></i> Back to Calendar
+                                </button>
+                                
+                                <h4 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-slate-900 text-white text-xs flex items-center justify-center">2</span>
+                                    Your Details
+                                </h4>
+                                
+                                <!-- Added missing ID for Date/Time display -->
+                                <div id="confirm-date-time" class="text-blue-600 font-semibold mb-6 ml-8 text-sm bg-blue-50 inline-block px-3 py-1 rounded-md"></div>
+
+                                <form onsubmit="event.preventDefault(); confirmAppointment();" class="space-y-4 max-w-md ml-8">
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                                        <input type="text" id="booking-name" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition bg-gray-50 focus:bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                                        <input type="email" id="booking-email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition bg-gray-50 focus:bg-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number</label>
+                                        <input type="tel" id="booking-phone" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none transition bg-gray-50 focus:bg-white">
+                                    </div>
+                                    
+                                    <!-- Consent Checkbox (Replaces large text blocks) -->
+                                    <div class="flex items-start gap-2 pt-2">
+                                        <input type="checkbox" id="sms-consent" required class="mt-1">
+                                        <label for="sms-consent" class="text-xs text-slate-500">
+                                            I agree to receive SMS updates about my appointment. I understand that I can opt-out at any time. View <a href="javascript:void(0)" onclick="showPage('privacy-policy-view')" class="text-blue-600 hover:underline">Privacy Policy</a>.
+                                        </label>
+                                    </div>
+
+                                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-lg hover:shadow-blue-200">
+                                        Confirm Appointment
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Success State -->
+                            <div id="booking-success" class="hidden fade-in text-center py-8">
+                                <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                                    <i class="ph-fill ph-check-circle"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-slate-900 mb-2">Appointment Scheduled!</h3>
+                                <p class="text-slate-600 mb-8" id="success-message">A confirmation email has been sent to you automatically.</p>
+                                
+                                <!-- Appointment Details Card -->
+                                <div class="bg-white rounded-xl p-6 max-w-sm mx-auto border border-gray-100 shadow-lg mb-8 text-left relative overflow-hidden">
+                                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-purple-500"></div>
+                                    <h4 class="font-bold text-slate-800 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
+                                        <i class="ph-fill ph-calendar-check text-blue-600"></i> Booking Summary
+                                    </h4>
+                                    <div class="space-y-4 text-sm">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-slate-500">Date</span>
+                                            <span class="font-bold text-slate-800" id="success-date">--</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-slate-500">Time</span>
+                                            <span class="font-bold text-slate-800 bg-blue-50 text-blue-700 px-2 py-1 rounded" id="success-time">--</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-slate-500">Client</span>
+                                            <span class="font-bold text-slate-800" id="success-name">--</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Google Calendar Button (Optional Helper) -->
+                                    <div class="mt-6 pt-4 border-t border-gray-100">
+                                        <a id="gcal-link" href="#" target="_blank" class="flex items-center justify-center gap-2 text-blue-600 hover:text-blue-800 font-medium transition text-xs w-full">
+                                            <i class="ph-bold ph-calendar-plus"></i> Add to Google Calendar
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Fallback Email Actions (Hidden by default) -->
+                                <div id="fallback-email-actions" class="hidden max-w-sm mx-auto">
+                                    <div class="bg-blue-50 border border-blue-100 rounded-xl p-5 mb-6 text-left">
+                                        <div class="flex items-start gap-3 mb-3">
+                                            <i class="ph-fill ph-warning-circle text-orange-500 text-xl mt-0.5"></i>
+                                            <div>
+                                                <p class="text-sm text-blue-900 font-bold">Action Required</p>
+                                                <p class="text-xs text-blue-700 mt-1">We couldn't reach our server to send the email automatically. Please send the confirmation manually.</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Default Email App Button -->
+                                        <a id="email-link" href="#" class="flex items-center justify-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg font-semibold transition text-sm shadow-sm mb-3">
+                                            <i class="ph-bold ph-envelope-simple"></i> Open Email App
+                                        </a>
+                                        
+                                        <div class="flex gap-2 justify-center">
+                                            <!-- Outlook Personal -->
+                                            <a id="outlook-live-link" href="#" target="_blank" class="flex-1 bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 py-2 rounded-lg font-medium transition text-xs flex items-center justify-center gap-1">
+                                                <i class="ph-bold ph-envelope-open"></i> Outlook (Live)
+                                            </a>
+                                            
+                                            <!-- Outlook Business -->
+                                            <a id="outlook-office-link" href="#" target="_blank" class="flex-1 bg-white border border-blue-200 text-blue-600 hover:bg-blue-50 py-2 rounded-lg font-medium transition text-xs flex items-center justify-center gap-1">
+                                                <i class="ph-bold ph-briefcase"></i> Outlook (365)
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button onclick="showPage('home-view')" class="text-slate-500 text-sm hover:text-slate-800 underline font-medium">
+                                    Back to Home
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PRIVACY POLICY VIEW -->
+        <div id="privacy-policy-view" class="hidden fade-in">
+            <!-- Header -->
+            <div class="pt-32 pb-12 bg-slate-900 text-center">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h1 class="text-3xl md:text-4xl font-bold text-white mb-3">Privacy Policy & Terms</h1>
+                    <p class="text-blue-200 text-base md:text-lg max-w-2xl mx-auto">Legal Information and Service Agreements</p>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <section class="py-16 bg-white">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-slate-600 leading-relaxed space-y-8">
+                    
+                    <button onclick="showPage('home-view')" class="text-blue-600 font-semibold hover:text-blue-800 flex items-center gap-2 mb-8 group">
+                        <i class="ph-bold ph-arrow-left group-hover:-translate-x-1 transition"></i> Back to Home
+                    </button>
+
+                    <!-- PRIVACY POLICY SECTION -->
+                    <div>
+                        <h2 class="text-3xl font-normal text-slate-900 mb-6 border-b pb-4">Privacy Policy</h2>
+                        
+                        <div class="bg-blue-50 p-6 rounded-lg border border-blue-100 text-sm text-blue-800 mb-8 flex items-start gap-3">
+                            <i class="ph-fill ph-info text-xl mt-0.5"></i>
+                            <div>
+                                <strong>NOTICE:</strong> PRIOR TO UTILISING THIS WEBSITE, PLEASE REVIEW THESE TERMS THOROUGHLY. BY UTILISING THIS SITE, YOU ACKNOWLEDGE YOUR ACCEPTANCE OF THESE TERMS AND CONDITIONS.
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">Data Privacy & Sharing</h3>
+                        <p class="mb-4">We do not share any client data with third parties. Your personal information is kept confidential and is not disclosed to any outside organizations, except as required by law or with your explicit consent.</p>
+
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">SMS Communication Consent</h3>
+                        <p class="mb-4">By providing a telephone number and submitting the form you are consenting to be contacted by SMS text message from Heavenly Joy Accountants. Message frequency may vary. Message & data rates may apply. Reply STOP to opt out of further messaging. Reply HELP for more information.</p>
+
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">Cookies & Advertising</h3>
+                        <p class="mb-4">Cookies utilised by the website of Heavenly Joy Accountants may subsequently be utilised to deliver pertinent and beneficial advertisements to individuals who visit the site via Facebook, Google, or any other social media platform/network accessible on the Internet.</p>
+
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">Personally Identifiable Information (PII)</h3>
+                        <p>Our privacy policy is intended to assist any individual concerned about the use of their personally identifiable information (PII) online. Please review our privacy policy in its entirety to get a comprehensive comprehension of the manner in which we gather, employ, safeguard, or otherwise manage your Personally Identifiable Information.</p>
+                    </div>
+
+                    <!-- SEPARATOR -->
+                    <hr class="border-gray-200 my-12">
+
+                    <!-- TERMS AND CONDITIONS SECTION -->
+                    <div>
+                        <h2 class="text-3xl font-normal text-slate-900 mb-6 border-b pb-4">Terms & Conditions</h2>
+                        
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">Agreement to Terms</h3>
+                        <p class="mb-4">By accessing this website and using our services, you agree to be bound by these Terms and Conditions. If you disagree with any part of these terms, you may not access our services.</p>
+
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">Service Cancellation</h3>
+                        <p class="mb-4">A cancellation of service is permitted at any time. Please email <a href="mailto:Contact@heavenlyjoyaccountants.com" class="text-blue-600 hover:underline">Contact@heavenlyjoyaccountants.com</a> or phone +1 (434) 333-6123 to request cancellation.</p>
+
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">Digital Services Delivery</h3>
+                        <p class="mb-4">Heavenly Joy Accountants provides all of its services digitally, virtually, and online. There are no actual tangible products supplied.</p>
+
+                        <h3 class="text-xl font-normal text-slate-900 mb-3">Updates to Terms</h3>
+                        <p class="mb-4">At any time, Heavenly Joy Accountants can modify these terms by amending this entry. You are required to periodically revisit this page in order to read through the terms in effect at the time.</p>
+                    </div>
+
+                    <div class="pt-8 border-t border-gray-200 mt-12">
+                        <button onclick="showPage('home-view')" class="bg-slate-900 text-white px-6 py-3 rounded-full font-semibold hover:bg-slate-800 transition">
+                            Back to Home
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-900 text-white pt-20 pb-10 mt-auto" id="contact">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-700 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl mb-20 transform -translate-y-12">
+                <div class="md:w-2/3">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">Ready to get your books in order?</h2>
+                    <p class="text-blue-100 text-lg">Give us a call or send us an email to get a flat-rate quote for your business.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                    <a href="tel:+14343336123" class="bg-white text-blue-600 hover:bg-gray-100 px-6 py-3 rounded-full font-bold text-center transition shadow-lg">
+                        Call (434) 333-6123
+                    </a>
+                    <a href="mailto:Info@heavenlyjoyaccountants.com" class="bg-blue-800 border border-blue-400 hover:bg-blue-900 text-white px-6 py-3 rounded-full font-bold text-center transition">
+                        Email Us
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pt-4">
+                <!-- Brand Column -->
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold font-serif">HJ</div>
+                        <span class="font-bold text-xl tracking-tight font-serif">Heavenly Joy</span>
+                    </div>
+                    <p class="text-slate-400 mb-6 text-sm leading-relaxed">
+                        Your partner in growth. We handle the numbers so you can handle the business. Trusted by companies in the US and India.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition"><i class="ph-fill ph-facebook-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition"><i class="ph-fill ph-twitter-logo text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-blue-600 hover:text-white transition"><i class="ph-fill ph-linkedin-logo text-xl"></i></a>
+                    </div>
+                </div>
+
+                <!-- Services Column -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-blue-100">Services</h4>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li><a href="javascript:void(0)" onclick="navigateToSection('services')" class="hover:text-white transition">Bookkeeping</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateToSection('services')" class="hover:text-white transition">Payroll Processing</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateToSection('services')" class="hover:text-white transition">Tax Consultation</a></li>
+                        <li><a href="javascript:void(0)" onclick="navigateToSection('services')" class="hover:text-white transition">CFO Advisory</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal Column -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-blue-100">Legal</h4>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li><a href="javascript:void(0)" onclick="showPage('privacy-policy-view')" class="hover:text-white transition">Privacy Policy & Terms</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Column -->
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-blue-100">Contact</h4>
+                    <ul class="space-y-4 text-slate-400 text-sm">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin mt-1 text-blue-500 shrink-0"></i>
+                            <span><strong class="text-blue-200">USA:</strong> 30 N Gould St # 57289, Sheridan, WY 82801</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-map-pin mt-1 text-blue-500 shrink-0"></i>
+                            <span><strong class="text-blue-200">India:</strong> 1st floor, Nanakramguda Rd, Financial District, Manikonda, Hyderabad, Telangana 500032</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-phone text-blue-500 shrink-0"></i>
+                            <a href="tel:+14343336123" class="hover:text-white transition">+1 (434) 333-6123</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="ph-fill ph-envelope text-blue-500 shrink-0"></i>
+                            <a href="mailto:Info@heavenlyjoyaccountants.com" class="hover:text-white transition">Info@heavenlyjoyaccountants.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+                <div class="text-center md:text-left">
+                    <p class="font-bold text-slate-400">Heavenly Joy Accountants LLC</p>
+                    <p class="mb-1">1-434-333-6123</p>
+                    <p>&copy; 2025 All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Chat Widget -->
+    <div class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-4">
+        
+        <!-- Chat Box Popup (Hidden by default) -->
+        <div id="whatsapp-chat-popup" class="hidden bg-[#efe7dd] rounded-2xl shadow-2xl w-80 overflow-hidden transform transition-all duration-300 origin-bottom-right border border-gray-100 mb-2 font-sans">
+            <!-- Header -->
+            <div class="bg-[#008069] p-4 text-white relative flex items-center gap-3 shadow-md">
+                <button onclick="toggleWhatsAppChat()" class="absolute top-2 right-2 text-white/80 hover:text-white transition p-2">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+                <div class="relative">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="https://placehold.co/100x100/2563eb/ffffff?text=HJA" alt="HJA" class="w-full h-full object-cover">
+                    </div>
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-400 border-2 border-[#008069] rounded-full"></span>
+                </div>
+                <div>
+                    <h4 class="font-bold text-base leading-tight">Heavenly Joy</h4>
+                    <p class="text-[11px] text-green-100/90 leading-tight">Typically replies instantly</p>
+                </div>
+            </div>
+            
+            <!-- Body -->
+            <div class="h-72 relative flex flex-col">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-[0.06] pointer-events-none" style="background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); background-size: 350px;"></div>
+                
+                <div class="p-4 flex-grow overflow-y-auto flex flex-col z-10 scrollbar-hide">
+                    <!-- Date Pill -->
+                    <div class="self-center bg-[#e1f2fb] text-slate-500 text-[10px] px-2 py-1 rounded-lg shadow-sm mb-4 font-medium uppercase tracking-wide opacity-80">
+                        Today
+                    </div>
+
+                    <!-- Welcome Message -->
+                    <div class="bg-white p-3 rounded-r-lg rounded-bl-lg shadow-sm text-sm text-[#111b21] max-w-[85%] self-start relative mb-1 leading-snug">
+                        Hey! Describe your question, We will respond shortly
+                        <!-- Time -->
+                        <div class="text-[10px] text-slate-400 text-right mt-1 -mb-1">an hour ago</div>
+                    </div>
+
+                    <!-- Push to bottom -->
+                    <div class="mt-auto"></div>
+
+                    <!-- Quick Reply Chips -->
+                    <div class="flex gap-2 overflow-x-auto pb-2 pt-4 no-scrollbar w-full mask-gradient-right">
+                        <button onclick="openWhatsApp('Hello HJA, Connect with us.')" class="flex-shrink-0 bg-white border border-[#e9edef] text-[#54656f] text-[13px] px-4 py-2 rounded-full hover:bg-[#f0f2f5] transition shadow-sm whitespace-nowrap font-medium">
+                            Hello HJA, Connect with us.
+                        </button>
+                        <button onclick="openWhatsApp('Please let us know how we can help.')" class="flex-shrink-0 bg-white border border-[#e9edef] text-[#54656f] text-[13px] px-4 py-2 rounded-full hover:bg-[#f0f2f5] transition shadow-sm whitespace-nowrap font-medium">
+                            Please let us know how we can help.
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer / Input Area -->
+            <div class="bg-[#f0f2f5] px-2 py-2 flex items-center gap-2">
+                <div class="flex-grow bg-white rounded-lg flex items-center px-3 py-1.5 border border-white focus-within:border-white shadow-sm">
+                    <input type="text" id="wa-input" class="w-full text-sm text-[#3b4a54] placeholder-[#8696a0] outline-none bg-transparent" placeholder="Message HJA here" onkeypress="handleWAKeyPress(event)">
+                </div>
+                <button onclick="sendWACustomMessage()" class="w-10 h-10 flex items-center justify-center text-[#54656f] hover:bg-gray-200 rounded-full transition">
+                    <i class="ph-fill ph-paper-plane-right text-xl text-[#00a884]"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <button onclick="toggleWhatsAppChat()" class="flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-2xl hover:scale-105 hover:bg-[#20bd5a] transition-all duration-300 group relative">
+            <i class="ph-fill ph-whatsapp-logo text-3xl transition-transform duration-300" id="whatsapp-icon"></i>
+            <i class="ph-bold ph-x text-2xl absolute opacity-0 transition-all duration-300 rotate-0 scale-50" id="close-icon"></i>
+            
+            <!-- Notification Dot -->
+            <span class="absolute top-0 right-0 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+        </button>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="fixed inset-0 z-[60] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center">
+                <!-- Modal Panel -->
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:w-full sm:max-w-md opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" id="modal-panel">
+                    
+                    <!-- Close Button -->
+                    <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 transition z-10 bg-slate-100 rounded-full p-1">
+                        <i class="ph ph-x text-xl"></i>
+                    </button>
+
+                    <!-- Login Form Container -->
+                    <div id="login-container" class="p-8">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-slate-900">Welcome Back</h3>
+                            <p class="text-slate-500 text-sm mt-2">Sign in to access your dashboard</p>
+                        </div>
+                        
+                        <form onsubmit="event.preventDefault(); alert('Login functionality would connect to backend here.');" class="space-y-4">
+                            <div>
+                                <label for="login-email" class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                                <input type="email" id="login-email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="you@company.com">
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label for="login-password" class="block text-sm font-medium text-slate-700">Password</label>
+                                    <a href="#" class="text-xs text-blue-600 hover:underline">Forgot password?</a>
+                                </div>
+                                <input type="password" id="login-password" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="••••••••">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-lg shadow-blue-600/20">
+                                Sign In
+                            </button>
+                        </form>
+
+                        <div class="mt-6 text-center text-sm text-slate-600">
+                            Don't have an account? 
+                            <button onclick="switchAuthTab('register')" class="text-blue-600 font-semibold hover:underline">Create one</button>
+                        </div>
+                    </div>
+
+                    <!-- Register Form Container -->
+                    <div id="register-container" class="hidden p-8">
+                        <div class="text-center mb-8">
+                            <h3 class="text-2xl font-bold text-slate-900">Create Account</h3>
+                            <p class="text-slate-500 text-sm mt-2">Start your financial journey with us</p>
+                        </div>
+                        
+                        <form onsubmit="event.preventDefault(); alert('Registration functionality would connect to backend here.');" class="space-y-4">
+                            <div>
+                                <label for="reg-name" class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+                                <input type="text" id="reg-name" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label for="reg-email" class="block text-sm font-medium text-slate-700 mb-1">Email Address</label>
+                                <input type="email" id="reg-email" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="you@company.com">
+                            </div>
+                            <div>
+                                <label for="reg-password" class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+                                <input type="password" id="reg-password" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" placeholder="Create a password">
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition shadow-lg shadow-blue-600/20">
+                                Create Account
+                            </button>
+                        </form>
+
+                        <div class="mt-6 text-center text-sm text-slate-600">
+                            Already have an account? 
+                            <button onclick="switchAuthTab('login')" class="text-blue-600 font-semibold hover:underline">Sign in</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT LOGIC -->
+    <script>
+        // Typewriter Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            initTypewriter();
+        });
+
+        function initTypewriter() {
+            const textElement = document.getElementById('typewriter-text');
+            if (!textElement) return;
+
+            const phrases = [
+                "Small & Mid Sized", 
+                "Startup", 
+                "E-commerce", 
+                "Real Estate", 
+                "SaaS",
+                "Professional"
+            ];
+            
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typeSpeed = 100;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+                
+                if (isDeleting) {
+                    textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                    typeSpeed = 50; // Faster when deleting
+                } else {
+                    textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                    typeSpeed = 100; // Normal typing speed
+                }
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    // Finished typing phrase
+                    isDeleting = true;
+                    typeSpeed = 2000; // Wait 2 seconds before deleting
+                } else if (isDeleting && charIndex === 0) {
+                    // Finished deleting phrase
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeSpeed = 500; // Wait 0.5s before typing next
+                }
+
+                setTimeout(type, typeSpeed);
+            }
+
+            type();
+        }
+
+        // Router Logic
+        function showPage(pageId) {
+            // Hide all views including the newly added privacy view
+            const views = ['home-view', 'meet-hja-view', 'schedule-view', 'privacy-policy-view'];
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
+
+            // Show selected view
+            const selected = document.getElementById(pageId);
+            if (selected) {
+                selected.classList.remove('hidden');
+                window.scrollTo(0, 0);
+                
+                // Initial render of calendar if opening schedule view
+                if (pageId === 'schedule-view') {
+                    // Small timeout ensures DOM is ready if transitioning
+                    setTimeout(renderCalendar, 50);
+                }
+            }
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        function navigateToSection(sectionId) {
+            // If we are not on home view, go there first
+            const homeView = document.getElementById('home-view');
+            
+            if (homeView.classList.contains('hidden')) {
+                showPage('home-view');
+                // Allow DOM update before scrolling
+                setTimeout(() => {
+                    const section = document.getElementById(sectionId);
+                    if (section) section.scrollIntoView({ behavior: 'smooth' });
+                }, 100);
+            } else {
+                // Just scroll
+                const section = document.getElementById(sectionId);
+                if (section) section.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // WhatsApp Chat Logic
+        function toggleWhatsAppChat() {
+            const popup = document.getElementById('whatsapp-chat-popup');
+            const waIcon = document.getElementById('whatsapp-icon');
+            const closeIcon = document.getElementById('close-icon');
+            
+            if (popup.classList.contains('hidden')) {
+                // Show
+                popup.classList.remove('hidden');
+                popup.classList.add('fade-in'); 
+                
+                // Icon Animation
+                waIcon.classList.add('opacity-0', 'rotate-90', 'scale-50');
+                closeIcon.classList.remove('opacity-0', 'scale-50');
+                closeIcon.classList.add('rotate-90', 'scale-100');
+            } else {
+                // Hide
+                popup.classList.add('hidden');
+                popup.classList.remove('fade-in');
+                
+                // Icon Animation
+                waIcon.classList.remove('opacity-0', 'rotate-90', 'scale-50');
+                closeIcon.classList.add('opacity-0', 'scale-50');
+                closeIcon.classList.remove('rotate-90', 'scale-100');
+            }
+        }
+
+        function openWhatsApp(text) {
+            const phone = "14343336123";
+            const message = encodeURIComponent(text);
+            // Use window.open for reliable external link opening
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+
+        function sendWACustomMessage() {
+            const input = document.getElementById('wa-input');
+            const text = input.value.trim();
+            if (text) {
+                openWhatsApp(text);
+                input.value = ''; // Clear input after sending
+            }
+        }
+
+        function handleWAKeyPress(e) {
+            if (e.key === 'Enter') {
+                sendWACustomMessage();
+            }
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('auth-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+        const panel = document.getElementById('modal-panel');
+        const loginContainer = document.getElementById('login-container');
+        const registerContainer = document.getElementById('register-container');
+
+        function openAuthModal(tab) {
+            modal.classList.remove('hidden');
+            // Trigger animation
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('opacity-0', 'translate-y-4', 'sm:translate-y-0', 'sm:scale-95');
+                panel.classList.add('opacity-100', 'translate-y-0', 'sm:scale-100');
+            });
+            switchAuthTab(tab);
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function closeAuthModal() {
+            backdrop.classList.add('opacity-0');
+            panel.classList.remove('opacity-100', 'translate-y-0', 'sm:scale-100');
+            panel.classList.add('opacity-0', 'translate-y-4', 'sm:translate-y-0', 'sm:scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function switchAuthTab(tab) {
+            if (tab === 'login') {
+                loginContainer.classList.remove('hidden');
+                registerContainer.classList.add('hidden');
+            } else {
+                loginContainer.classList.add('hidden');
+                registerContainer.classList.remove('hidden');
+            }
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener('click', closeAuthModal);
+        }
+
+        /* --- CALENDAR LOGIC --- */
+        let currentDate = new Date();
+        let selectedDate = null;
+        let selectedTime = null;
+
+        function renderCalendar() {
+            const monthYearDisplay = document.getElementById('current-month-year');
+            const calendarGrid = document.getElementById('calendar-grid');
+            
+            if (!calendarGrid) return;
+
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            // Month names
+            const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            monthYearDisplay.textContent = `${monthNames[month]} ${year}`;
+            
+            // Clear grid
+            calendarGrid.innerHTML = '';
+            
+            // Get first day of month and total days
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const lastDay = new Date(year, month + 1, 0).getDate();
+            
+            // Padding days
+            for (let i = 0; i < firstDayIndex; i++) {
+                const div = document.createElement('div');
+                calendarGrid.appendChild(div);
+            }
+            
+            // Actual days
+            const today = new Date();
+            today.setHours(0,0,0,0);
+
+            for (let i = 1; i <= lastDay; i++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.textContent = i;
+                dayDiv.classList.add('calendar-day');
+                
+                const checkDate = new Date(year, month, i);
+                
+                // Disable past dates and weekends (optional logic)
+                if (checkDate < today) {
+                    dayDiv.classList.add('disabled');
+                } else {
+                    dayDiv.onclick = () => selectDate(i, month, year);
+                }
+                
+                // Highlight selected
+                if (selectedDate && 
+                    selectedDate.getDate() === i && 
+                    selectedDate.getMonth() === month && 
+                    selectedDate.getFullYear() === year) {
+                    dayDiv.classList.add('selected');
+                }
+                
+                calendarGrid.appendChild(dayDiv);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentDate.setMonth(currentDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function selectDate(day, month, year) {
+            selectedDate = new Date(year, month, day);
+            renderCalendar(); // refresh for visual selection
+            
+            // Update UI text
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('selected-date-display').textContent = selectedDate.toLocaleDateString('en-US', options);
+            
+            // Show time slots
+            renderTimeSlots();
+        }
+
+        function renderTimeSlots() {
+            const slotsContainer = document.getElementById('time-slots');
+            slotsContainer.innerHTML = '';
+            
+            const times = ['09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM'];
+            
+            times.forEach(time => {
+                const btn = document.createElement('button');
+                btn.textContent = time;
+                btn.className = 'p-2 border border-gray-200 rounded-lg text-sm hover:border-blue-500 hover:text-blue-600 hover:bg-blue-50 transition w-full';
+                if(selectedTime === time) {
+                    btn.classList.add('bg-blue-600', 'text-white', 'border-transparent');
+                    btn.classList.remove('hover:text-blue-600', 'hover:bg-blue-50');
+                }
+                btn.onclick = () => selectTime(time, btn);
+                slotsContainer.appendChild(btn);
+            });
+        }
+
+        function selectTime(time, btnElement) {
+            selectedTime = time;
+            
+            // Redraw slots to update active class
+            renderTimeSlots();
+            
+            // Proceed to step 2 with small delay for UX
+            setTimeout(() => {
+                document.getElementById('booking-step-1').classList.add('hidden');
+                document.getElementById('booking-step-2').classList.remove('hidden');
+                
+                // FIXED: Now we have the element in HTML to receive this text
+                const confirmEl = document.getElementById('confirm-date-time');
+                if(confirmEl) {
+                    confirmEl.textContent = `${selectedDate.toLocaleDateString()} at ${selectedTime}`;
+                }
+            }, 300);
+        }
+
+        function backToCalendar() {
+            document.getElementById('booking-step-2').classList.add('hidden');
+            document.getElementById('booking-step-1').classList.remove('hidden');
+        }
+
+        async function confirmAppointment() {
+            // 1. Get Form Values
+            const name = document.getElementById('booking-name').value;
+            const email = document.getElementById('booking-email').value;
+            const phone = document.getElementById('booking-phone').value;
+
+            // 2. Parse Date & Time Logic
+            if (!selectedDate || !selectedTime) return;
+
+            // Show Loading State
+            const submitBtn = document.querySelector('#booking-step-2 button[type="submit"]');
+            const originalBtnText = submitBtn.innerText;
+            submitBtn.innerText = "Processing...";
+            submitBtn.disabled = true;
+            
+            // Fallback Generation Function
+            const handleFallback = () => {
+                const startDateTime = new Date(selectedDate);
+                // Parse "09:00 AM" format
+                const timeParts = selectedTime.match(/(\d+):(\d+) (AM|PM)/);
+                let hours = parseInt(timeParts[1]);
+                const minutes = parseInt(timeParts[2]);
+                const amp = timeParts[3];
+
+                if (amp === 'PM' && hours < 12) hours += 12;
+                if (amp === 'AM' && hours === 12) hours = 0;
+                
+                startDateTime.setHours(hours, minutes, 0);
+
+                // Calculate End Time (30 mins duration)
+                const endDateTime = new Date(startDateTime);
+                endDateTime.setMinutes(endDateTime.getMinutes() + 30);
+                
+                const formatGCalDate = (date) => {
+                    return date.toISOString().replace(/-|:|\.\d\d\d/g, "");
+                };
+                
+                const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=Consultation+with+Heavenly+Joy+Accountants&dates=${formatGCalDate(startDateTime)}/${formatGCalDate(endDateTime)}&details=Client:+${encodeURIComponent(name)}%0AEmail:+${encodeURIComponent(email)}%0APhone:+${encodeURIComponent(phone)}&location=Video+Call&sf=true&output=xml`;
+
+                const ownerEmail = "preethihja@gmail.com";
+                const subject = `Appointment: ${name} - ${selectedDate.toLocaleDateString()}`;
+                const body = `Hello HJA Team,\n\nI would like to confirm my appointment.\n\nClient Details:\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\n\nAppointment:\nDate: ${selectedDate.toLocaleDateString()}\nTime: ${selectedTime}\n\nGoogle Calendar Link:\n${gCalUrl}\n\nPlease confirm receipt.`;
+                
+                // Generate Links
+                const mailtoUrl = `mailto:${ownerEmail}?cc=${encodeURIComponent(email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                const outlookLiveUrl = `https://outlook.live.com/default.aspx?rru=compose&to=${ownerEmail}&cc=${encodeURIComponent(email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                const outlookOfficeUrl = `https://outlook.office.com/mail/deeplink/compose?to=${ownerEmail}&cc=${encodeURIComponent(email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+                // Update UI Links
+                const outlookLiveBtn = document.getElementById('outlook-live-link');
+                const outlookOfficeBtn = document.getElementById('outlook-office-link');
+                const emailBtn = document.getElementById('email-link');
+                const gCalBtn = document.getElementById('gcal-link');
+                
+                if (outlookLiveBtn) outlookLiveBtn.href = outlookLiveUrl;
+                if (outlookOfficeBtn) outlookOfficeBtn.href = outlookOfficeUrl;
+                if (emailBtn) emailBtn.href = mailtoUrl;
+                if (gCalBtn) gCalBtn.href = gCalUrl;
+                
+                // Show fallback UI
+                document.getElementById('fallback-email-actions').classList.remove('hidden');
+                document.getElementById('success-message').innerText = "We couldn't connect to our server. Please send the confirmation manually.";
+                
+                // Update Success Screen Details
+                document.getElementById('success-date').textContent = selectedDate.toLocaleDateString();
+                document.getElementById('success-time').textContent = selectedTime;
+                document.getElementById('success-name').textContent = name;
+                
+                // Show Success Screen
+                document.getElementById('booking-step-2').classList.add('hidden');
+                document.getElementById('booking-success').classList.remove('hidden');
+                
+                // Trigger mailto
+                window.location.href = mailtoUrl;
+            };
+
+            try {
+                // 3. Send Data to Backend Server
+                const response = await fetch('http://localhost:3000/api/book-appointment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        phone,
+                        date: selectedDate.toLocaleDateString(),
+                        time: selectedTime,
+                        isoDate: selectedDate.toISOString()
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    // 4. Update Success UI
+                    document.getElementById('success-date').textContent = selectedDate.toLocaleDateString();
+                    document.getElementById('success-time').textContent = selectedTime;
+                    document.getElementById('success-name').textContent = name;
+                    document.getElementById('fallback-email-actions').classList.add('hidden');
+                    document.getElementById('success-message').innerText = "A confirmation email has been sent to you automatically.";
+                    
+                    if(result.gCalUrl) {
+                         document.getElementById('gcal-link').href = result.gCalUrl;
+                    }
+
+                    // 5. Show Success Screen
+                    document.getElementById('booking-step-2').classList.add('hidden');
+                    document.getElementById('booking-success').classList.remove('hidden');
+                } else {
+                    // Handle non-200 responses
+                    console.warn('Server responded with error, falling back to client-side email.');
+                    handleFallback();
+                }
+            } catch (error) {
+                // Handle network errors (fetch failed)
+                console.warn('Backend unreachable, falling back to client-side email.', error);
+                handleFallback();
+            } finally {
+                // Reset button state
+                submitBtn.innerText = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
